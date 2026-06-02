@@ -18,7 +18,3 @@ Praneeth — SSN College of Engineering / Spartan Aero Club
 ## Issues
 Use GitHub Issues for bugs, questions, and feature requests.
 Tag issues with: `bug`, `enhancement`, `documentation`, `hardware`
-
-## Contact
-spartan.aero@ssn.edu.in
-
