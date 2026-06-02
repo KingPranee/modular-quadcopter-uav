@@ -1,0 +1,56 @@
+# PX4 Parameter File — Modular Quadrotor UAV
+# Generated for SITL simulation (gz_x500 base)
+# ICNWC 2026 Research Platform
+
+# ── System ────────────────────────────────────────────
+SYS_AUTOSTART,4001           # Generic quad X
+SYS_AUTOCONFIG,0
+SYS_HITL,0
+
+# ── EKF2 ──────────────────────────────────────────────
+EKF2_AID_MASK,1              # GPS only
+EKF2_HGT_REF,1              # GPS height
+EKF2_EV_DELAY,0
+EKF2_ACC_NOISE,0.35
+EKF2_GYR_NOISE,0.015
+
+# ── Attitude Control ──────────────────────────────────
+MC_ROLLRATE_P,0.15
+MC_ROLLRATE_I,0.05
+MC_ROLLRATE_D,0.002
+MC_PITCHRATE_P,0.15
+MC_PITCHRATE_I,0.05
+MC_PITCHRATE_D,0.002
+MC_YAWRATE_P,0.20
+MC_YAWRATE_I,0.05
+MC_YAWRATE_D,0.0
+
+# ── Position Control ──────────────────────────────────
+MPC_XY_P,0.95
+MPC_Z_P,1.0
+MPC_XY_VEL_P_ACC,1.8
+MPC_Z_VEL_P_ACC,4.0
+MPC_TILTMAX_AIR,35          # degrees
+
+# ── Throttle / Mixer ─────────────────────────────────
+MPC_THR_HOVER,0.45          # ~45% hover throttle (nominal arm length)
+MPC_THR_MIN,0.12
+MPC_THR_MAX,1.0
+
+# ── Geometry-specific notes ───────────────────────────
+# MC_ROLLRATE_P should be increased to 0.18 at max arm extension
+# MC_PITCHRATE_P should be increased to 0.18 at max arm extension  
+# MPC_THR_HOVER drops to ~0.40 at max arm (larger prop disk effective area)
+# These updates are pushed dynamically by adaptive_arm_controller.py
+
+# ── RC / ELRS ─────────────────────────────────────────
+RC_MAP_THROTTLE,3
+RC_MAP_ROLL,1
+RC_MAP_PITCH,2
+RC_MAP_YAW,4
+RC_MAP_FLTMODE,5
+
+# ── Failsafe ──────────────────────────────────────────
+NAV_DLL_ACT,0               # Disabled in sim
+NAV_RCL_ACT,3               # RTL on RC loss
+COM_LOW_BAT_ACT,1           # Warning only (sim)

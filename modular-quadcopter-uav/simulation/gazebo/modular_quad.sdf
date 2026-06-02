@@ -1,0 +1,117 @@
+<?xml version="1.0" ?>
+<!--
+  Modular Quadrotor UAV — Gazebo Garden SDF
+  Based on PX4 x500 model, extended with servo-actuated arm joints
+  ICNWC 2026 Research Platform
+-->
+<sdf version="1.9">
+  <model name="modular_quad">
+    <pose>0 0 0.2 0 0 0</pose>
+
+    <!-- ═══════════════ BASE BODY ═══════════════ -->
+    <link name="base_link">
+      <inertial>
+        <mass>1.50</mass>
+        <inertia>
+          <!-- At nominal arm length 180mm -->
+          <ixx>0.020</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.020</iyy><iyz>0</iyz>
+          <izz>0.032</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_collision">
+        <geometry>
+          <box><size>0.20 0.20 0.06</size></box>
+        </geometry>
+      </collision>
+      <visual name="base_visual">
+        <geometry>
+          <box><size>0.20 0.20 0.06</size></box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ═══════════════ ARM 1 (Front-Right) ═══════════════ -->
+    <link name="arm_fr">
+      <pose>0.18 -0.18 0 0 0 -0.785</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.002</iyy><iyz>0</iyz>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+      <visual name="arm_fr_visual">
+        <geometry>
+          <cylinder><radius>0.008</radius><length>0.18</length></cylinder>
+        </geometry>
+        <material><ambient>0.8 0.1 0.1 1</ambient></material>
+      </visual>
+    </link>
+
+    <joint name="arm_fr_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>arm_fr</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0.0</lower>
+          <upper>0.10</upper>  <!-- 100mm extension range -->
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- Motor FR -->
+    <link name="motor_fr">
+      <pose>0.18 -0.18 0.02 0 0 0</pose>
+      <inertial>
+        <mass>0.085</mass>
+        <inertia>
+          <ixx>0.00003</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.00003</iyy><iyz>0</iyz>
+          <izz>0.00005</izz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <!-- ═══════════════ ROTORS (simplified — 4x) ═══════════════ -->
+    <!-- Rotor 0: Front-Right (CCW) -->
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>modular_quad</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0182</timeConstantUp>
+      <timeConstantDown>0.0182</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.06</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <!-- ═══════════════ PX4 INTERFACE ═══════════════ -->
+    <plugin filename="gz-sim-px4-flow-system"
+            name="gz::sim::systems::PX4Flow">
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-control-system"
+            name="gz::sim::systems::MulticopterControl">
+      <robotNamespace>modular_quad</robotNamespace>
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <enableSubTopic>enable</enableSubTopic>
+      <comLinkName>base_link</comLinkName>
+    </plugin>
+
+  </model>
+</sdf>

@@ -1,0 +1,21 @@
+Component,Specification,Quantity,Unit Cost (INR),Total (INR),Source,Notes
+Carbon Fibre Tube (arms),10mm OD × 8mm ID × 500mm,4,350,1400,Local composites,Cut to 300mm each
+3D Printed Hub (center),PLA/ABS 200×200mm,1,600,600,In-house,Includes servo mounts
+Brushless Motor,2306 2400KV,4,1200,4800,Robu.in,
+ESC,35A BLHeli_32 DSHOT600,4,800,3200,Robu.in,
+Propeller,5045 tri-blade CW+CCW,2 pairs,300,600,Robu.in,
+Flight Controller,Cube Orange+,1,18000,18000,UAVGarage,Primary FC
+GPS Module,Here3+ CAN,1,7500,7500,UAVGarage,
+RC Receiver,ELRS EP2 Nano,1,1200,1200,Robu.in,
+Video TX,DJI O3 Air Unit (optional),1,12000,12000,Local,Optional FPV
+Servo (arm actuation),MG996R Metal Gear,4,300,1200,Robu.in,
+LiPo Battery,4S 5000mAh 50C,1,3500,3500,Local hobby shop,
+Power Distribution,XT60 PDB 4-in-1,1,800,800,Robu.in,
+FPV Camera (optional),Runcam Phoenix 2,1,2500,2500,Robu.in,Optional
+Capacitors,1000µF 35V electrolytic,2,50,100,Local,Motor noise filter
+Wiring Kit,14AWG silicone wire (red/black),1,400,400,Robu.in,
+Heat Shrink Kit,Assorted sizes,1,200,200,Local,
+Standoffs & Hardware,M3 nylon + brass kit,1,250,250,Local,
+,,,,,,
+TOTAL (without optional),,,, 33250,,
+TOTAL (with optional),,,, 47750,,
